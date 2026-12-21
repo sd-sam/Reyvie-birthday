@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21140f">
+<title>REYVIE — A Universe of Her Own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#160d09;--deep:#21140f;--brown:#38251b;--coffee:#65432f;--tan:#a47b56;--gold:#c49a61;--paper:#ead8bb;--cream:#f6ead5;--ink:#38271d;--muted:#c4a783}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--night);color:var(--cream);font-family:"Cormorant Garamond",serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--night)}
+#stars,#dust{position:fixed;inset:0;pointer-events:none}
+#stars{z-index:0}
+#dust{z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.star{position:absolute;border-radius:50%;background:#f5d7a7;box-shadow:0 0 8px #d6aa70;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.18;transform:scale(.55)}}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:100;box-shadow:0 0 10px var(--gold)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:50;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#160d09eF,transparent);backdrop-filter:blur(5px)}
+.brand{font:12px "DM Mono",monospace;letter-spacing:3px;color:var(--gold)}
+.navlinks{display:flex;gap:19px;align-items:center}
+.navlinks a{text-decoration:none;text-transform:uppercase;letter-spacing:1.5px;font:9px "DM Mono",monospace;color:#d6bd9c;opacity:.8}
+.navlinks a:hover{color:#fff}
+.music{border:1px solid #9b7957;background:#2a1b12;color:var(--cream);padding:9px 13px;border-radius:30px;font:10px "DM Mono",monospace;letter-spacing:1px}
+.music:hover,.btn:hover{background:var(--gold);color:var(--night)}
+@media(max-width:760px){.navlinks{display:none}nav{padding:15px 5%}}
+section{position:relative;z-index:1}
+.kicker{font:10px "DM Mono",monospace;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+.script{font-family:"Dancing Script",cursive}
+.btn{display:inline-block;border:1px solid var(--gold);padding:13px 23px;background:transparent;color:var(--cream);font:10px "DM Mono",monospace;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn.dark{color:var(--ink);border-color:#86603e}
+.btn.dark:hover{background:#795437;color:#fff}
+.center{text-align:center}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 20px 80px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#65432f 0%,#38251b 34%,#21140f 67%,#160d09 100%)}
+.hero:before{content:"";position:absolute;width:min(80vw,780px);aspect-ratio:1;border:1px solid #c49a6135;border-radius:50%;box-shadow:0 0 0 35px #c49a6108,0 0 0 90px #c49a6106,0 0 80px #c49a6117;animation:orbit 45s linear infinite}
+.hero:after{content:"";position:absolute;width:min(60vw,570px);aspect-ratio:1;border:1px dashed #d4b17a44;border-radius:50%;animation:orbit 65s linear infinite reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;max-width:850px}
+.hero .mini{font:10px "DM Mono",monospace;letter-spacing:5px;color:#d5b68e}
+.hero h1{font-size:clamp(58px,11vw,130px);line-height:.95;margin:25px 0;color:var(--paper);text-shadow:0 8px 30px #100905}
+.hero h1 span{display:block;color:var(--gold);font:clamp(54px,10vw,118px) "Dancing Script",cursive;margin-top:15px}
+.hero .tagline{font-size:clamp(19px,2.7vw,25px);font-style:italic;color:#e0c6a2;margin:28px auto;max-width:570px}
+.hero .tiny{font:9px "DM Mono",monospace;letter-spacing:3px;color:#b9966d;margin-top:65px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(8px)}}
+.planet{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#e6c08b,#8a5e3b 42%,#38251b 75%);box-shadow:inset -15px -15px 30px #120905,0 0 50px #c49a6122}
+.planet.one{width:75px;height:75px;left:12%;top:25%}
+.planet.two{width:35px;height:35px;right:16%;bottom:22%;opacity:.8}
+.planet.three{width:18px;height:18px;right:23%;top:20%;background:#e0c08d}
+.section{padding:110px 7%;overflow:hidden}
+.section-title{text-align:center;max-width:720px;margin:0 auto 55px}
+.section-title h2{font-size:clamp(36px,6vw,65px);line-height:1.05;color:var(--paper)}
+.section-title p{font-size:20px;color:#cbb08d;margin-top:16px;font-style:italic}
+.cosmic{background:radial-gradient(ellipse at 50% 20%,#483020,#21140f 65%,#160d09)}
+.paper{background:var(--paper);color:var(--ink)}
+.paper .kicker{color:#896340}
+.paper .section-title h2{color:#3b281c}
+.paper .section-title p{color:#795b3f}
+.intro-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.note{padding:38px;background:#ead8bb;color:#3c291d;box-shadow:9px 12px 0 #120b0780;position:relative}
+.note:before{content:"✦";position:absolute;right:22px;top:15px;color:#9c754e}
+.note h3{font-size:30px;margin-bottom:15px}
+.note p{font-size:20px;line-height:1.55}
+.note.darknote{background:#38251b;color:var(--cream);border:1px solid #98744f;box-shadow:9px 12px 0 #100905}
+.note.darknote:before{color:var(--gold)}
+.note.darknote p{color:#ddc5a4}
+.note .sign{font:26px "Dancing Script",cursive;color:#a77b52;margin-top:20px}
+.orbit-wrap{max-width:950px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.orbit-art{min-height:360px;display:grid;place-items:center;position:relative}
+.orbit-core{width:155px;height:155px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#d9b47e,#805334 50%,#26160e 80%);box-shadow:0 0 60px #c49a6155,inset -20px -20px 30px #1b0f09;font:55px "Dancing Script",cursive;color:#f2dfc0}
+.ring{position:absolute;width:260px;height:95px;border:1px solid #d3ae7c99;border-radius:50%;transform:rotate(-25deg)}
+.ring.r2{width:320px;height:130px;transform:rotate(35deg);border-style:dashed}
+.ring.r3{width:210px;height:210px;border-color:#d3ae7c55}
+.orbit-copy h3{font-size:38px;color:var(--paper);margin-bottom:16px}
+.orbit-copy p{font-size:21px;line-height:1.55;color:#d3b994;margin-bottom:16px}
+.chapter{display:inline-block;font:9px "DM Mono",monospace;letter-spacing:3px;color:var(--gold);border-bottom:1px solid #9a744d;padding-bottom:8px;margin-bottom:22px}
+.timeline{max-width:850px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#a37d55}
+.moment{width:50%;padding:0 42px 55px 0;position:relative}
+.moment:nth-child(even){margin-left:50%;padding:0 0 55px 42px}
+.moment:after{content:"✦";position:absolute;right:-8px;top:8px;color:var(--gold);font-size:16px}
+.moment:nth-child(even):after{left:-8px;right:auto}
+.moment-card{background:#ead8bb;color:#3b281c;padding:25px;box-shadow:6px 7px 0 #120b08}
+.moment-card small{font:9px "DM Mono",monospace;letter-spacing:2px;color:#926c46}
+.moment-card h3{font-size:26px;margin:10px 0}
+.moment-card p{font-size:18px;line-height:1.45}
+.roast-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.roast{background:#ead8bb;color:#38271d;padding:27px 23px;min-height:215px;box-shadow:5px 7px 0 #120b08;transition:.3s;transform:rotate(-1deg)}
+.roast:nth-child(even){transform:rotate(1deg)}
+.roast:hover{transform:translateY(-8px) rotate(0)}
+.roast .emoji{font-size:31px}
+.roast h3{font-size:23px;margin:12px 0}
+.roast p{font-size:18px;line-height:1.45}
+.roast .tag{font:9px "DM Mono",monospace;letter-spacing:2px;color:#8b6746;margin-top:17px;display:block}
+.gallery{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.photo{background:#f3e6cf;padding:11px 11px 35px;color:#49301f;box-shadow:0 10px 25px #24160e55;transform:rotate(-2deg);transition:.35s}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo:hover{transform:rotate(0) translateY(-8px);z-index:2}
+.photo-frame{height:245px;background:linear-gradient(145deg,#b99a70,#60442f);display:grid;place-items:center;overflow:hidden;position:relative;color:#f3e6cf;text-align:center}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-frame .placeholder{font:10px "DM Mono",monospace;letter-spacing:2px}
+.photo-frame .placeholder b{display:block;font:42px "Dancing Script",cursive;margin-bottom:8px}
+.photo-caption{text-align:center;font:23px "Dancing Script",cursive;margin-top:14px}
+.gallery-tip{text-align:center;color:#77583b;font-size:16px;margin-top:25px;font-style:italic}
+.book-area{max-width:760px;margin:auto;perspective:1200px}
+.diary{min-height:340px;position:relative;transform-style:preserve-3d}
+.diary-page{background:#ead8bb;color:#39271b;min-height:340px;padding:48px 45px;box-shadow:0 15px 40px #080503;display:flex;flex-direction:column;justify-content:center;text-align:center;border-left:9px solid #9b7049}
+.diary-page h3{font-size:35px;margin-bottom:18px}
+.diary-page p{font-size:21px;line-height:1.6}
+.diary-page .script{font-size:27px;color:#916741;margin-top:22px}
+.diary-controls{display:flex;justify-content:center;gap:15px;margin-top:28px}
+.diary-controls button{border:1px solid var(--gold);background:transparent;color:var(--cream);padding:12px 20px;font:10px "DM Mono",monospace;letter-spacing:2px}
+.diary-controls button:hover{background:var(--gold);color:var(--night)}
+.counter{font:10px "DM Mono",monospace;color:#c6a77f;text-align:center;margin-top:15px}
+.constellation{max-width:950px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.star-card{border:1px solid #9b7953;background:#2b1b12;padding:27px 22px;min-height:180px;text-align:center;transition:.3s}
+.star-card:hover{transform:translateY(-6px);background:#3b281b}
+.star-card .symbol{font-size:30px;color:var(--gold)}
+.star-card h3{font-size:23px;margin:12px 0}
+.star-card p{font-size:18px;color:#d3b994;line-height:1.4}
+.cake-area{text-align:center}
+.cake{width:220px;height:180px;margin:85px auto 35px;position:relative}
+.cake-base{position:absolute;bottom:0;left:0;width:220px;height:115px;border-radius:8px 8px 18px 18px;background:linear-gradient(90deg,#65402b,#b98255,#65402b);box-shadow:0 12px 0 #3b2418}
+.cake-top{position:absolute;top:15px;left:0;width:220px;height:52px;border-radius:50%;background:#d9ad7c;border:5px solid #f0d9b7;z-index:2}
+.icing{position:absolute;top:52px;left:0;width:220px;height:23px;background:#f0d9b7;z-index:3;border-radius:0 0 50% 50%}
+.candle{position:absolute;z-index:4;top:-40px;left:101px;width:18px;height:58px;background:repeating-linear-gradient(45deg,#f0d9b7,#f0d9b7 5px,#9b6545 5px,#9b6545 10px)}
+.flame{position:absolute;top:-25px;left:1px;width:16px;height:24px;background:#ffb32f;border-radius:50% 50% 40% 40%;box-shadow:0 0 24px #ffb32f;animation:flicker .3s infinite alternate}
+@keyframes flicker{to{transform:scale(.8) rotate(5deg)}}
+.cake-msg{min-height:55px;color:var(--gold);font:30px "Dancing Script",cursive;margin-top:24px}
+.wish-box{max-width:650px;margin:55px auto 0;border:1px solid #a47b56;padding:30px;background:#2b1b12}
+.wish-box p{font-size:19px;color:#d8bd99;margin-bottom:17px}
+.wish-box input{width:100%;padding:13px;background:#ead8bb;border:0;color:#38271b;font:18px "Cormorant Garamond",serif}
+.wish-box button{margin-top:14px}
+#savedWish{font:24px "Dancing Script",cursive;color:var(--gold);margin-top:18px}
+.secret{max-width:700px;margin:auto;text-align:center}
+.secret-panel{display:none;background:#ead8bb;color:#38271b;padding:35px;margin:30px auto 0;box-shadow:0 12px 30px #100905;font-size:22px;line-height:1.55}
+.secret-panel.show{display:block;animation:reveal .7s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.letter{max-width:760px;margin:auto;background:#ead8bb;color:#3b281c;padding:55px 48px;box-shadow:12px 15px 0 #100905;transform:rotate(-.5deg);border:1px solid #b08b60}
+.letter h3{font:44px "Dancing Script",cursive;color:#8b6240;margin-bottom:22px}
+.letter p{font-size:21px;line-height:1.65}
+.letter .signature{text-align:right;font:30px "Dancing Script",cursive;margin-top:25px;color:#8b6240}
+.end{min-height:75vh;display:grid;place-items:center;text-align:center;padding:100px 20px;background:radial-gradient(ellipse,#563a27,#21140f 65%,#160d09)}
+.end h2{font-size:clamp(48px,9vw,95px);line-height:1.05}
+.end h2 span{font:clamp(52px,9vw,100px) "Dancing Script",cursive;color:var(--gold)}
+.end p{font-size:21px;color:#d5b993;margin:20px auto;max-width:560px}
+.end .smallprint{font:9px "DM Mono",monospace;letter-spacing:3px;margin-top:55px;color:#a98a65}
+footer{text-align:center;padding:25px;background:#100906;color:#a18461;font:9px "DM Mono",monospace;letter-spacing:2px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:none}
+.confetti{position:fixed;z-index:90;pointer-events:none;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:0}}
+@media(max-width:850px){.roast-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.constellation{grid-template-columns:repeat(2,1fr)}.intro-grid,.orbit-wrap{grid-template-columns:1fr}.orbit-art{min-height:300px}}
+@media(max-width:540px){.section{padding:85px 6%}.roast-grid{grid-template-columns:1fr}.gallery{gap:13px}.photo-frame{height:190px}.constellation{grid-template-columns:1fr}.timeline:before{left:8px}.moment,.moment:nth-child(even){width:100%;margin-left:0;padding:0 0 35px 30px}.moment:after,.moment:nth-child(even):after{left:0;right:auto}.letter{padding:35px 25px}.diary-page{padding:35px 24px}.hero .tiny{margin-top:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div><canvas id="stars"></canvas><div id="dust"></div>
+
+<audio id="music" loop preload="none"><source src="music1.mp3" type="audio/mpeg"></audio>
+<nav>
+  <div class="brand">R E Y V I E &nbsp; / &nbsp; THE COSMIC FILES</div>
+  <div class="navlinks">
+    <a href="#story">Origin</a><a href="#memories">Memories</a><a href="#roast">Roast</a><a href="#letter">Letter</a>
+  </div>
+  <button class="music" id="musicBtn">♫ PLAY MUSIC</button>
+</nav>
+
+<!-- Opening scene -->
+<section class="hero" id="home">
+  <div class="planet one"></div><div class="planet two"></div><div class="planet three"></div>
+  <div class="hero-inner">
+    <div class="mini">A LITTLE UNIVERSE, MADE BY ALTHEA FOR ONE FRIEND</div>
+    <h1>THE UNIVERSE<br>IS SHOWING OFF<span>because it's your day, Reyvie.</span></h1>
+    <p class="tagline">Some stars shine quietly. You? You arrive with drama, glitter and absolutely no volume control.</p>
+    <a class="btn" href="#story">ENTER HER UNIVERSE&nbsp; ↓</a>
+    <div class="tiny">SCROLL SLOWLY · THE COSMOS HAS RECEIPTS</div>
+  </div>
+</section>
+
+<!-- Chapter 01 -->
+<section class="section cosmic" id="story">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 01 · THE ORIGIN STORY</div><h2>Somewhere Between Stardust & Pure Chaos</h2><p>Every universe has a beginning. This one came with a warning label.</p></div>
+  <div class="intro-grid">
+    <article class="note reveal"><h3>Dear Reyvie,</h3><p>Scientists still don't know how the universe began. Some say a Big Bang. Others say a tiny cosmic accident. Personally, we're convinced it started when you decided the world needed one more dramatic, stubborn, ridiculously lovable human.</p><div class="sign">A theory worth investigating ✦</div></article>
+    <article class="note darknote reveal"><h3>Official cosmic report</h3><p>Name: Reyvie<br>Species: Rare but exhausting<br>Known abilities: Overthinking, disappearing, being iconic without permission.<br>Weakness: Probably snacks, compliments and attention.<br>Threat level: Adorably high.</p><div class="sign">Filed by the Department of Besties</div></article>
+  </div>
+</section>
+
+<!-- Chapter 02 -->
+<section class="section cosmic">
+  <div class="orbit-wrap">
+    <div class="orbit-art reveal"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orbit-core">R</div></div>
+    <div class="orbit-copy reveal"><div class="chapter">CHAPTER 02 · THE MAIN STAR</div><h3>Not the Sun. Still the Centre of Attention.</h3><p>Somehow, you manage to be both the calm in someone's storm and the reason the storm started in the first place.</p><p>You're a little chaotic, occasionally impossible, and somehow still one of those people who make ordinary days feel like stories worth keeping.</p><p><i>It's annoying how lovable you are. Honestly, rude.</i></p></div>
+  </div>
+</section>
+
+<!-- Chapter 03 timeline -->
+<section class="section paper" id="memories">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 03 · ORBITAL HISTORY</div><h2>A Timeline of Legendary Behaviour</h2><p>Important events, questionable decisions and a suspicious amount of attitude.</p></div>
+  <div class="timeline">
+    <div class="moment reveal"><div class="moment-card"><small>THE BEGINNING</small><h3>Arrival of the Menace</h3><p>The world got a little brighter. The noise level also increased by approximately 900%.</p></div></div>
+    <div class="moment reveal"><div class="moment-card"><small>THE EARLY ERA</small><h3>First Signs of Drama</h3><p>Experts noticed dramatic expressions, elite-level overthinking and a talent for making simple things complicated.</p></div></div>
+    <div class="moment reveal"><div class="moment-card"><small>THE ICONIC ERA</small><h3>Unreasonably Memorable</h3><p>Somewhere along the way, people started collecting little moments with you. Even the chaotic ones.</p></div></div>
+    <div class="moment reveal"><div class="moment-card"><small>THE PRESENT DAY</small><h3>Still Causing Problems</h3><p>Older? Yes. Wiser? Evidence remains inconclusive. Loved? Unfortunately, very much.</p></div></div>
+  </div>
+</section>
+
+<!-- Chapter 04 gallery -->
+<section class="section paper">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 04 · THE MEMORY NEBULA</div><h2>Little Moments, Big Main-Character Energy</h2><p>Four empty frames waiting for your favourite pieces of the universe.</p></div>
+  
+<div class="gallery">
+  <div class="photo reveal">
+    <div class="photo-frame">
+      <img src="photos/reyvie1.jpg" alt="Reyvie photo 1">
+    </div>
+    <div class="photo-caption">The alleged innocent one</div>
+  </div>
+
+  <div class="photo reveal">
+    <div class="photo-frame">
+      <img src="photos/reyvie2.jpg" alt="Reyvie photo 2">
+    </div>
+    <div class="photo-caption">Chaos in human form</div>
+  </div>
+
+  <div class="photo reveal">
+    <div class="photo-frame">
+      <img src="photos/reyvie3.jpg" alt="Reyvie photo 3">
+    </div>
+    <div class="photo-caption">A rare decent angle</div>
+  </div>
+
+  <div class="photo reveal">
+    <div class="photo-frame">
+      <img src="photos/reyvie4.jpg" alt="Reyvie photo 4">
+    </div>
+    <div class="photo-caption">One for the archives</div>
+  </div>
+</div>
+
+  <p class="gallery-tip">Later, replace each placeholder with an image. The universe is accepting photographic evidence.</p>
+</section>
+
+<!-- Chapter 05 roast -->
+<section class="section cosmic" id="roast">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 05 · THE DARK SIDE OF THE MOON</div><h2>A Scientific Study of Your Nonsense</h2><p>We love you. We also have questions. Many, many questions.</p></div>
+  <div class="roast-grid">
+    <article class="roast reveal"><div class="emoji">🪐</div><h3>Gravity of Attention</h3><p>Every conversation somehow enters your orbit. Even the topic that had absolutely nothing to do with you.</p><span class="tag">COSMIC CONDITION 001</span></article>
+    <article class="roast reveal"><div class="emoji">💀</div><h3>Overthinking Nebula</h3><p>You can read 47 meanings into a full stop. Punctuation is probably scared of you.</p><span class="tag">COSMIC CONDITION 002</span></article>
+    <article class="roast reveal"><div class="emoji">👑</div><h3>Royal-Level Attitude</h3><p>Your attitude has its own postal code. Your common sense is still looking for the address.</p><span class="tag">COSMIC CONDITION 003</span></article>
+    <article class="roast reveal"><div class="emoji">🐢</div><h3>Reply From Another Galaxy</h3><p>Waiting for your reply feels like waiting for a comet. Beautiful when it happens. Extremely rare.</p><span class="tag">COSMIC CONDITION 004</span></article>
+    <article class="roast reveal"><div class="emoji">🎭</div><h3>Oscar-Worthy Acting</h3><p>Causes the chaos, looks innocent, then asks "what happened?" The confidence is genuinely inspiring.</p><span class="tag">COSMIC CONDITION 005</span></article>
+    <article class="roast reveal"><div class="emoji">📡</div><h3>Selective Hearing</h3><p>Can hear a compliment from three planets away. Cannot hear a sensible suggestion from two feet away.</p><span class="tag">COSMIC CONDITION 006</span></article>
+    <article class="roast reveal"><div class="emoji">🌚</div><h3>Professional Disappearing Act</h3><p>Online status: active. Reply status: missing. NASA has been asked to investigate.</p><span class="tag">COSMIC CONDITION 007</span></article>
+    <article class="roast reveal"><div class="emoji">✨</div><h3>Unlicensed Icon</h3><p>Zero qualifications, unlimited confidence, somehow still pulling off the main-character thing.</p><span class="tag">COSMIC CONDITION 008</span></article>
+    <article class="roast reveal"><div class="emoji">❤️</div><h3>Annoyingly Lovable</h3><p>And the worst part? Even after all this evidence, we would still choose you. Embarrassing for us, really.</p><span class="tag">FINAL VERDICT</span></article>
+  </div>
+</section>
+
+<!-- Chapter 06 constellation -->
+<section class="section cosmic">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 06 · YOUR CONSTELLATION</div><h2>Things We Hope Find Their Way to You</h2><p>May the next orbit be kinder, brighter and full of good surprises.</p></div>
+  <div class="constellation">
+    <div class="star-card reveal"><div class="symbol">✧</div><h3>Soft Days</h3><p>Days when you feel safe, calm and completely yourself.</p></div>
+    <div class="star-card reveal"><div class="symbol">☾</div><h3>Big Laughs</h3><p>The kind of laughter that makes your stomach hurt and your cheeks tired.</p></div>
+    <div class="star-card reveal"><div class="symbol">♡</div><h3>Real Love</h3><p>People who show up, understand you and celebrate your weirdness.</p></div>
+    <div class="star-card reveal"><div class="symbol">☆</div><h3>Wild Dreams</h3><p>New places, brave choices and things you once thought were impossible.</p></div>
+    <div class="star-card reveal"><div class="symbol">☼</div><h3>Quiet Confidence</h3><p>The courage to know your worth without needing to prove it.</p></div>
+    <div class="star-card reveal"><div class="symbol">❦</div><h3>Beautiful Memories</h3><p>Little moments that become the stories you tell for years.</p></div>
+  </div>
+</section>
+
+<!-- Chapter 07 diary -->
+<section class="section paper">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 07 · THE LITTLE BLACK HOLE</div><h2>Tap Through the Birthday Diary</h2><p>A few pages from the very serious, very unofficial Reyvie research file.</p></div>
+  <div class="book-area reveal">
+    <div class="diary"><div class="diary-page" id="diaryPage"><div class="kicker">PAGE 01</div><h3>Exhibit A: Your Smile</h3><p>Annoyingly contagious. Should probably come with a warning label. One smile and suddenly everyone's day is better. Disrespectful, honestly.</p><div class="script">Keep doing that, okay? ♡</div></div></div>
+    <div class="diary-controls"><button id="prevPage">← PREVIOUS</button><button id="nextPage">NEXT PAGE →</button></div>
+    <div class="counter" id="pageCounter">PAGE 01 / 05</div>
+  </div>
+</section>
+
+<!-- Chapter 08 cake + wish -->
+<section class="section cosmic">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 08 · A STAR IS BORN (AGAIN)</div><h2>Make a Wish, Space Princess</h2><p>Close your eyes. Ignore your responsibilities for ten seconds.</p></div>
+  <div class="cake-area reveal">
+    <div class="cake"><div class="candle"><div class="flame" id="flame"></div></div><div class="cake-top"></div><div class="cake-base"></div><div class="icing"></div></div>
+    <button class="btn" id="blow">BLOW THE CANDLE ✦</button>
+    <div class="cake-msg" id="cakeMsg"></div>
+  </div>
+  <div class="wish-box reveal">
+    <p>Write one wish for your next trip around the sun. Keep it secret or save it here on this page.</p>
+    <input id="wishInput" type="text" maxlength="120" placeholder="My wish for this year is...">
+    <button class="btn" id="saveWish">SEAL MY WISH</button>
+    <div id="savedWish"></div>
+  </div>
+</section>
+
+<!-- Chapter 09 secret -->
+<section class="section paper">
+  <div class="secret">
+    <div class="kicker">CHAPTER 09 · SIGNAL FROM A DISTANT STAR</div>
+    <h2 style="font-size:clamp(38px,6vw,65px)">One Last Classified Message</h2>
+    <p style="font-size:20px;margin:18px 0 30px">This is not a roast. Well... not entirely. Tap only if your ego can handle it.</p>
+    <button class="btn dark" id="secretBtn">DECODE THE MESSAGE 🔐</button>
+    <div class="secret-panel" id="secretPanel">
+      <div class="script" style="font-size:35px">Psst... Reyvie ♡</div>
+      Under all that drama, attitude, overthinking and suspicious reply timing, there's a genuinely lovely person. You make people laugh, you leave little memories everywhere, and you matter more than you probably realise.<br><br>
+      So yes, you're a certified headache. But you're also a favourite kind of human. Don't let the roast fool you. You're appreciated, celebrated and loved. Now please don't become even more dramatic after reading this. 💗
+    </div>
+  </div>
+</section>
+
+<!-- Chapter 10 letter -->
+<section class="section cosmic" id="letter">
+  <div class="section-title reveal"><div class="kicker">CHAPTER 10 · FROM THIS LITTLE CORNER OF THE COSMOS</div><h2>A Letter, Without the Sarcasm (Mostly)</h2><p>Okay, fine. We can be sincere for one whole minute.</p></div>
+  <article class="letter reveal">
+    <h3>My dear Reyvie,</h3>
+    <p>Happy Birthday, you beautiful little disaster. 🤎<br><br>
+    I hope you know that you're more than your funny moments, your loud laughs, your random chaos or the way you somehow turn a five-minute story into a whole documentary. You're someone with a heart, dreams, worries and a thousand little things that make you who you are.<br><br>
+    I hope this year is gentle with you. I hope you get the things you've been quietly wishing for, meet people who make you feel understood, and find reasons to smile even on the days that don't go to plan.<br><br>
+    Keep being curious. Keep being a little weird. Keep taking up space. Don't shrink yourself to make anyone comfortable, and don't forget how much light you bring into ordinary moments.<br><br>
+    And please, for the love of everything, work on your reply speed. We cannot keep sending rescue missions to your inbox. 😭<br><br>
+    All jokes aside, I'm really glad the universe made room for you. Here's to more laughs, more memories, more adventures and a whole new chapter that treats you beautifully.<br><br>
+    Happy Birthday, Reyvie. Stay golden, stay soft where it matters, and stay unapologetically you.</p>
+    <div class="signature">With lots of love & a little disrespect,<br>Your favourite troublemaker ♡</div>
+  </article>
+</section>
+
+<!-- Finale -->
+<section class="end">
+  <div>
+    <div class="kicker">END OF THE COSMIC FILES · BEGINNING OF A NEW ORBIT</div>
+    <h2>The stars are lucky<br>to have <span>you, Reyvie.</span></h2>
+    <p>Keep shining, keep laughing, keep being wonderfully impossible. The universe would be boring without you.</p>
+    <a class="btn" href="#home">REVISIT YOUR UNIVERSE ↑</a>
+    <div class="smallprint">MADE OF COFFEE · STARDUST · AFFECTION · FRIENDLY INSULTS</div>
+  </div>
+</section>
+<footer>THE REYVIE COSMIC ARCHIVES · A VERY PERSONAL LITTLE UNIVERSE · 2026</footer>
+
+<script>
+// Starfield canvas
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let stars=[];
+function resizeStars(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+  canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.5+.25,a:Math.random()*.7+.15,
+    speed:Math.random()*.012+.003,phase:Math.random()*6
+  }));
+}
+function drawStars(t=0){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const s of stars){
+    const alpha=s.a*(.55+.45*Math.sin(t*s.speed+s.phase));
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(239,211,166,${alpha})`;ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+addEventListener('resize',resizeStars);resizeStars();requestAnimationFrame(drawStars);
+
+// Reading progress
+addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+},{passive:true});
+
+// Music: browsers require a visitor click
+const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+  if(audio.paused){
+    try{await audio.play();musicBtn.textContent='♫ MUSIC ON';}
+    catch(e){musicBtn.textContent='ADD birthday-music.mp3';}
+  }else{audio.pause();musicBtn.textContent='♫ PLAY MUSIC';}
+});
+
+// Reveal on scroll
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Interactive diary pages
+const pages=[
+  {title:'Exhibit A: Your Smile',text:"Annoyingly contagious. Should probably come with a warning label. One smile and suddenly everyone's day is better. Disrespectful, honestly.",sign:'Keep doing that, okay? ♡'},
+  {title:'Exhibit B: Your Laugh',text:'Loud enough to alert neighbouring galaxies. Weird enough to be unmistakably yours. Never lose that laugh, even when life gets a little messy.',sign:'It is one of our favourite sounds. ✦'},
+  {title:'Exhibit C: Your Heart',text:'You care more than you let on. You remember little things, show up in your own way, and make people feel less alone. That matters more than you know.',sign:'A soft heart under all that chaos. ♡'},
+  {title:'Exhibit D: Your Dreams',text:'May you be brave enough to chase the things that make your eyes light up. May you never think your dreams are too big or your beginnings too small.',sign:'The next chapter is yours. ☾'},
+  {title:'Final Exhibit: YOU',text:'A little dramatic, a little stubborn, occasionally a menace to society... and completely one of a kind. The universe could not make another you if it tried.',sign:'Case closed. Happy Birthday, Reyvie!'}
+];
+let pageIndex=0;
+function renderPage(){
+ const p=pages[pageIndex],el=document.getElementById('diaryPage');
+ el.innerHTML=`<div class="kicker">PAGE ${String(pageIndex+1).padStart(2,'0')}</div><h3>${p.title}</h3><p>${p.text}</p><div class="script">${p.sign}</div>`;
+ document.getElementById('pageCounter').textContent=`PAGE ${String(pageIndex+1).padStart(2,'0')} / 05`;
+ document.getElementById('prevPage').disabled=pageIndex===0;
+ document.getElementById('nextPage').disabled=pageIndex===pages.length-1;
+}
+document.getElementById('prevPage').addEventListener('click',()=>{if(pageIndex>0){pageIndex--;renderPage();}});
+document.getElementById('nextPage').addEventListener('click',()=>{if(pageIndex<pages.length-1){pageIndex++;renderPage();}});
+renderPage();
+
+// Confetti
+function confetti(){
+ const symbols=['✦','✧','♡','❦','★','✺'];
+ for(let i=0;i<65;i++){
+  const el=document.createElement('span');el.className='confetti';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'vw';el.style.color=['#d5b47f','#f0dfc3','#a87951','#f3c7a2'][i%4];
+  el.style.fontSize=(12+Math.random()*18)+'px';
+  const duration=2.5+Math.random()*3;el.style.animationDuration=duration+'s';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),duration*1000);
+ }
+}
+
+// Candle
+const flame=document.getElementById('flame'),cakeMsg=document.getElementById('cakeMsg');
+document.getElementById('blow').addEventListener('click',()=>{
+ if(flame.style.display!=='none'){
+  flame.style.display='none';cakeMsg.textContent='HAPPY BIRTHDAY, REYVIE! ✨ Make this year yours.';
+  document.getElementById('blow').textContent='LIGHT THE CANDLE AGAIN';
+  confetti();
+ }else{
+  flame.style.display='block';cakeMsg.textContent='';
+  document.getElementById('blow').textContent='BLOW THE CANDLE ✦';
+ }
+});
+
+// Wish note (page-only, no server or storage)
+document.getElementById('saveWish').addEventListener('click',()=>{
+ const input=document.getElementById('wishInput'),out=document.getElementById('savedWish');
+ const wish=input.value.trim();
+ if(!wish){out.textContent='A wish needs words, space princess. ✧';input.focus();return;}
+ out.textContent='✦ Your wish is floating somewhere among the stars: “'+wish+'”';
+ confetti();
+});
+
+// Secret note
+document.getElementById('secretBtn').addEventListener('click',()=>{
+ const panel=document.getElementById('secretPanel');
+ panel.classList.toggle('show');
+ document.getElementById('secretBtn').textContent=panel.classList.contains('show')?'HIDE THE MESSAGE ↑':'DECODE THE MESSAGE 🔐';
+ if(panel.classList.contains('show'))confetti();
+});
+</script>
+</body>
+</html>
